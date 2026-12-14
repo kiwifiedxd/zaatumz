@@ -674,7 +674,7 @@ tr:last-child td{border-bottom-color:transparent}
 #navDrawer.side{-webkit-backdrop-filter:none;backdrop-filter:none;will-change:transform;contain:layout paint;backface-visibility:hidden}
 
 /* photo background (dark theme) */
-:root{--bgphoto:url("full-bg.jpg")}
+:root{--bgphoto:url("files/full-bg.jpg")}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:transparent}
 :root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.62)),var(--bgphoto) center/cover no-repeat}}
 :root[data-theme="dark"] body{background:transparent}
