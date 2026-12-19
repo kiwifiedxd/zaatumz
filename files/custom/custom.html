@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0A18">
+<title>JOURNAL · Customise</title>
+<style>
+:root{--bg:#0D0A18;--panel:#181330;--ink:#F1EDFF;--mute:#A59CC4;--line:#2E2650;--acc:#A78BFA;--acc2:#7C5CFF;--onacc:#12082B;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ background:radial-gradient(60vmax 50vmax at 8% -10%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 62%),radial-gradient(55vmax 45vmax at 100% 0,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+header .t{flex:1;min-width:200px}
+header h1{font-size:22px;letter-spacing:.02em}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+a.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:20px;padding:18px;margin-bottom:16px}
+.card h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;font-weight:700}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);border-color:transparent}
+.btn:active{transform:scale(.97)}
+.row{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.row:first-of-type{border-top:0}
+.row>label:not(.sw),.row>.n{flex:1;min-width:0}
+.row small{display:block;color:var(--mute);font-size:12.5px}
+.row input[type=range]{flex:0 1 190px;width:190px;accent-color:var(--acc);min-height:32px}
+.row output{width:52px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+@media(max-width:520px){.row.sl{flex-wrap:wrap}.row.sl>label{flex-basis:100%}.row.sl input[type=range]{flex:1;width:auto}}
+.sw{position:relative;flex:none;width:50px;height:30px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.34,1.4,.55,1)}
+.sw input:checked+i{background:var(--acc)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line);gap:2px}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.th{display:flex;flex-direction:column;gap:8px;align-items:center;padding:8px;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:16px;background:none;cursor:pointer;font-weight:600;font-size:13px;min-height:44px}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.th .p{display:grid;grid-template-columns:1fr 1fr;width:100%;height:50px;border-radius:10px;overflow:hidden}
+.th .p i{position:relative;display:block}
+.th .p u{position:absolute;left:14%;top:16%;width:36%;height:16%;border-radius:99px}
+.grp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 4px}
+.grp:first-of-type{margin-top:0}
+.grp h3{font-size:15px}
+.grp button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:12.5px;cursor:pointer}
+.f{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.f .n{flex:1;min-width:0;font-weight:500}
+.f.off .n{color:var(--mute);text-decoration:line-through}
+.f .zz{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12.5px}
+.f .zz input{width:110px;accent-color:var(--acc);min-height:30px}
+.f .zz output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.f .lk{color:var(--mute);font-size:12.5px}
+@media(max-width:520px){.f{flex-wrap:wrap}.f .zz{flex-basis:100%;order:3}.f .zz input{flex:1;width:auto}}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.st{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:9;max-width:92vw}
+.pv{position:sticky;top:12px}
+@media(max-width:900px){.pv{position:static}}
+.pvh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pvh h2{margin:0}
+.frame{display:flex;justify-content:center;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.frame iframe{border:0;width:100%;height:640px;background:#000;transition:width .3s}
+.frame.phone iframe{width:390px;max-width:100%}
+.warn{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#f59e0b 16%,transparent);border:1px solid color-mix(in srgb,#f59e0b 45%,transparent);margin-bottom:16px;font-size:14px}
+.warn[hidden]{display:none}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+input[type=file]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="t"><h1>JOURNAL · Customise</h1><p>Changes save automatically on this device and show up in your journal straight away.</p></div>
+  <span class="seg" id="mode" role="group" aria-label="Dark or light"><button type="button" data-m="dark">Dark</button><button type="button" data-m="light">Light</button></span>
+  <a class="back" href="../../index.html">← Back to journal</a>
+ </header>
+ <div class="warn" id="warn" hidden></div>
+ <div class="grid">
+  <main>
+   <section class="card"><h2>Theme</h2><div class="themes" id="themes"></div></section>
+
+   <section class="card"><h2>Look &amp; feel</h2>
+    <div class="row sl"><label for="pa">Card transparency<small>0% = solid cards, 100% = see-through</small></label><input type="range" id="pa" min="0" max="100"><output id="paV"></output></div>
+    <div class="row sl"><label for="dim">Background picture dimming<small>Only matters if you picked a background picture</small></label><input type="range" id="dim" min="0" max="100"><output id="dimV"></output></div>
+    <div class="row sl"><label for="crad">Card corner curve</label><input type="range" id="crad" min="0" max="32"><output id="cradV"></output></div>
+    <div class="row sl"><label for="irad">Icon edge curve<small>Square → circle</small></label><input type="range" id="irad" min="0" max="50"><output id="iradV"></output></div>
+    <div class="row sl"><label for="spd">Animation speed<small>0 turns animations off</small></label><input type="range" id="spd" min="0" max="250" step="5"><output id="spdV"></output></div>
+    <div class="row"><div class="n">Frosted-glass blur behind cards<small>Looks nice, can be slower on older phones</small></div><label class="sw"><input type="checkbox" id="blur" aria-label="Frosted glass blur"><i></i></label></div>
+   </section>
+
+   <section class="card"><h2>Phone calendar</h2>
+    <div class="row"><div class="n">Tap a day to open the Trade Log<small>Phones only. Desktop is never affected</small></div><label class="sw"><input type="checkbox" id="calTap" aria-label="Tap a day opens Trade Log"><i></i></label></div>
+    <div class="row"><label for="calIcon" class="n">Day marker style<small>Phones only</small></label>
+     <select id="calIcon"><option value="dots">● Dots</option><option value="arrows">▲▼ Arrows (original)</option><option value="ticks">✓ ✕ Ticks</option><option value="none">Numbers only</option></select></div>
+   </section>
+
+   <section class="card"><h2>What to show &amp; how big</h2>
+    <div class="pre" id="pre" style="margin-bottom:14px"></div>
+    <div id="feats"></div>
+    <p class="note">Size changes how large a block is drawn (70%–130%). Switching a block off hides it everywhere and the rest re-flows.</p>
+   </section>
+
+   <section class="card"><h2>Backup &amp; reset</h2>
+    <div class="pre"><button class="btn" id="exp" type="button">Export settings</button><button class="btn" id="imp" type="button">Import settings</button><input type="file" id="file" accept="application/json,.json"><button class="btn" id="reset" type="button">Reset to defaults</button></div>
+    <p class="note">Settings live in your browser's IndexedDB next to your journal data, so they are per device and per browser. Use export / import to copy them to another device.</p>
+   </section>
+  </main>
+
+  <aside class="pv">
+   <section class="card">
+    <div class="pvh"><h2>Live preview</h2><span class="seg" id="vw" role="group" aria-label="Preview width"><button type="button" data-v="phone" class="on">Phone</button><button type="button" data-v="full">Wide</button></span></div>
+    <div class="frame phone" id="frame"><iframe id="pv" title="Journal preview" src="../../index.html"></iframe></div>
+   </section>
+  </aside>
+ </div>
+</div>
+<div class="st" id="st" role="status" aria-live="polite" hidden></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$a=s=>[...document.querySelectorAll(s)];
+let REG=null,CFG=null,bc=null;try{bc=new BroadcastChannel('jr-config')}catch(e){}
+
+/* ---------- IndexedDB (same db + store as the journal) ---------- */
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('alwin-journal',1);
+  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))})}
+async function kvGet(k){const db=await openDB();try{return await new Promise((ok,no)=>{const q=db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}finally{db.close()}}
+async function kvSet(k,v){const db=await openDB();try{await new Promise((ok,no)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}finally{db.close()}}
+
+/* ---------- config merge (mirrors the journal; unknown keys are dropped, numbers clamped) ---------- */
+const num=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+function merge(c){
+  const D=(REG&&REG.def)||{theme:'lavender',pa:70,dim:45,blur:false,spd:100,irad:30,crad:20,calTap:true,calIcon:'dots',hide:{},size:{}};
+  c=c&&typeof c==='object'?c:{};const o=JSON.parse(JSON.stringify(D));
+  o.theme=REG&&REG.themes[c.theme]?c.theme:D.theme;
+  o.pa=num(c.pa,0,100,D.pa);o.dim=num(c.dim,0,100,D.dim);o.spd=num(c.spd,0,250,D.spd);o.irad=num(c.irad,0,50,D.irad);o.crad=num(c.crad,0,32,D.crad);
+  o.blur=!!c.blur;o.calTap=c.calTap!==false;o.calIcon=['dots','arrows','ticks','none'].includes(c.calIcon)?c.calIcon:D.calIcon;
+  o.hide={};o.size={};o.order={};
+  if(c.order&&typeof c.order==='object')for(const k in c.order)if(Array.isArray(c.order[k]))o.order[k]=c.order[k].filter(x=>typeof x==='string').slice(0,40);
+  if(c.hide&&typeof c.hide==='object')for(const k in c.hide)if(c.hide[k]===true)o.hide[k]=true;
+  if(c.size&&typeof c.size==='object')for(const k in c.size){const n=num(c.size[k],70,130,100);if(n!==100)o.size[k]=n}
+  return o}
+
+/* ---------- saving ---------- */
+let st=0,stT=0;
+function toast(t){const e=$('#st');e.textContent=t;e.hidden=false;clearTimeout(stT);stT=setTimeout(()=>e.hidden=true,1800)}
+function save(){
+  try{localStorage.setItem('jr-cfg',JSON.stringify(CFG))}catch(e){}
+  clearTimeout(st);st=setTimeout(async()=>{
+    try{await kvSet('config',CFG);bc&&bc.postMessage({t:'cfg'});toast('Saved ✓')}
+    catch(e){toast('Could not save – is this page opened from a web address (not a file)?')}},200);
+  self_theme()}
+const mode=()=>{let m='dark';try{m=localStorage.getItem('jr-mode')||'dark'}catch(e){}return m==='light'?'light':'dark'};
+
+/* ---------- this page wears the chosen theme too ---------- */
+function self_theme(){
+  if(!REG||!CFG)return;const t=REG.themes[CFG.theme]||REG.themes.lavender,m=mode(),p=m==='light'?t.l:t.d,R=document.documentElement;
+  for(const k of['bg','panel','ink','mute','line','acc','acc2','onacc'])R.style.setProperty('--'+k,p[k]);
+  R.style.colorScheme=m;const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=p.bg;
+  $a('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $a('.th').forEach(b=>{const on=b.dataset.id===CFG.theme;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+
+/* ---------- build the UI ---------- */
+function build(){
+  $('#themes').innerHTML=Object.keys(REG.themes).map(id=>{const t=REG.themes[id];
+    return '<button type="button" class="th" data-id="'+id+'"><span class="p"><i style="background:'+t.d.bg+'"><u style="background:'+t.d.acc+'"></u></i><i style="background:'+t.l.bg+'"><u style="background:'+t.l.acc+'"></u></i></span>'+t.n+'</button>'}).join('');
+  $('#themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;CFG.theme=b.dataset.id;save()};
+  const groups=[];REG.feats.forEach(f=>{let g=groups.find(x=>x.n===f.g);if(!g)groups.push(g={n:f.g,items:[]});g.items.push(f)});
+  $('#feats').innerHTML=groups.map(g=>{
+    const tog=g.items.some(f=>!f.lock);
+    return '<div class="grp"><h3>'+g.n+'</h3>'+(tog?'<span><button type="button" data-all="show" data-g="'+g.n+'">Show all</button> <button type="button" data-all="hide" data-g="'+g.n+'">Hide all</button></span>':'')+'</div>'+
+    g.items.map(f=>'<div class="f" data-id="'+f.id+'"><span class="n">'+f.n+'</span>'+
+      (f.lock?'<span class="lk">Always on</span>':
+      (f.nosize?'':'<span class="zz"><span>Size</span><input type="range" min="70" max="130" step="5" data-z="'+f.id+'" aria-label="Size of '+f.n+'"><output></output></span>')+
+      '<label class="sw"><input type="checkbox" data-s="'+f.id+'" aria-label="Show '+f.n+'"><i></i></label>')+'</div>').join('')}).join('');
+  $('#pre').innerHTML=REG.presets.map((p,i)=>'<button class="btn" type="button" data-p="'+i+'">'+p.n+'</button>').join('');
+  sync()}
+function sync(){
+  [['pa',v=>100-v,v=>100-v],['dim',v=>v,v=>v],['crad',v=>v,v=>v],['irad',v=>v,v=>v],['spd',v=>v,v=>v]].forEach(([k,toUI])=>{
+    const e=$('#'+k);if(document.activeElement!==e)e.value=toUI(CFG[k]);
+    const v=+e.value;$('#'+k+'V').textContent=k==='spd'?(v===0?'Off':v+'%'):k==='crad'?v+'px':k==='irad'?v+'%':v+'%'});
+  $('#blur').checked=CFG.blur;$('#calTap').checked=CFG.calTap;$('#calIcon').value=CFG.calIcon;
+  $a('#feats .f').forEach(r=>{const id=r.dataset.id,s=r.querySelector('[data-s]');if(!s)return;
+    const on=!CFG.hide[id];s.checked=on;r.classList.toggle('off',!on);
+    const z=r.querySelector('[data-z]');if(z){z.disabled=!on;if(document.activeElement!==z)z.value=CFG.size[id]||100;r.querySelector('output').textContent=(CFG.size[id]||100)+'%'}});
+  self_theme()}
+
+/* ---------- events ---------- */
+const FROM={pa:v=>100-v};
+['pa','dim','crad','irad','spd'].forEach(k=>$('#'+k).addEventListener('input',e=>{const v=+e.target.value;CFG[k]=FROM[k]?FROM[k](v):v;sync();save()}));
+$('#blur').onchange=e=>{CFG.blur=e.target.checked;save()};
+$('#calTap').onchange=e=>{CFG.calTap=e.target.checked;save()};
+$('#calIcon').onchange=e=>{CFG.calIcon=e.target.value;save()};
+$('#feats').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.s){if(t.checked)delete CFG.hide[t.dataset.s];else CFG.hide[t.dataset.s]=true;sync();save()}
+  else if(t.dataset.z){const v=+t.value;if(v===100)delete CFG.size[t.dataset.z];else CFG.size[t.dataset.z]=v;sync();save()}});
+$('#feats').addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;
+  REG.feats.filter(f=>f.g===b.dataset.g&&!f.lock).forEach(f=>{if(b.dataset.all==='hide')CFG.hide[f.id]=true;else delete CFG.hide[f.id]});sync();save()});
+$('#pre').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=REG.presets[+b.dataset.p];CFG.hide={};p.hide.forEach(id=>CFG.hide[id]=true);sync();save()};
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('jr-mode',b.dataset.m)}catch(x){}try{bc&&bc.postMessage({t:'mode',mode:b.dataset.m})}catch(x){}self_theme()};
+$('#vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;$a('#vw button').forEach(x=>x.classList.toggle('on',x===b));$('#frame').classList.toggle('phone',b.dataset.v==='phone')};
+$('#reset').onclick=()=>{if(!confirm('Reset all customisation to the defaults? Your trades are not touched.'))return;CFG=merge({});sync();save()};
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(CFG,null,2)],{type:'application/json'}));a.download='journal-look.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{CFG=merge(JSON.parse(await f.text()));sync();save();toast('Imported ✓')}catch(x){toast('That file is not a valid settings file')}};
+window.addEventListener('storage',e=>{if(e.key==='jr-mode')self_theme()});
+if(bc)bc.onmessage=async e=>{const d=e.data||{};
+  if(d.t==='mode')self_theme();
+  else if(d.t==='registry'&&!REG)boot();
+  else if(d.t==='cfg'){try{const c=await kvGet('config');if(c){const n=merge(c);if(JSON.stringify(n)!==JSON.stringify(CFG)){CFG=n;sync()}}}catch(x){}}};
+
+/* ---------- start: need the registry that the journal publishes ---------- */
+let booting=false;
+async function boot(){
+  if(booting)return;booting=true;
+  let reg=null,cfg=null;
+  try{reg=await kvGet('registry');cfg=await kvGet('config')}catch(e){
+    const w=$('#warn');w.hidden=false;w.textContent='This page cannot reach its storage. Open it from your GitHub Pages address (https://…) rather than from a file, and make sure private/incognito mode is off.';booting=false;return}
+  if(!reg||!reg.themes){
+    /* the journal fills the registry the first time it opens; the preview frame does that for us */
+    const w=$('#warn');w.hidden=false;w.textContent='Waiting for the journal to load for the first time… If this stays here, open the journal once in this browser and come back.';
+    booting=false;return}
+  REG=reg;let c=cfg;if(!c){try{c=JSON.parse(localStorage.getItem('jr-cfg')||'null')}catch(e){}}
+  CFG=merge(c);$('#warn').hidden=true;build();booting=false}
+boot();
+let tries=0;const poll=setInterval(()=>{if(REG||++tries>30)return clearInterval(poll);boot()},700);
+addEventListener('focus',async()=>{if(!REG||!CFG)return;try{const c=await kvGet('config');if(c){const n=merge(c);if(JSON.stringify(n)!==JSON.stringify(CFG)){CFG=n;sync()}}}catch(e){}});
+})();
+</script>
+</body>
+</html>
